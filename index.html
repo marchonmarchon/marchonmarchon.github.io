@@ -16,7 +16,7 @@ layout: null
 <div><p>{{ bio.intro | escape }}</p>
 <div class="now">{{ bio.current | markdownify }}</div></div>
 <figure><canvas role="img" aria-label="Two intertwined lobes traced by a numerical solution of the Lorenz equations"></canvas>
-<figcaption><span>Lorenz attractor</span><button type="button" aria-label="Pause trajectory" title="Pause trajectory"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3V13M11 3V13"/></svg></button></figcaption></figure>
+<figcaption><span hidden>Lorenz attractor</span><button type="button" aria-label="Pause trajectory" title="Pause trajectory"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3V13M11 3V13"/></svg></button></figcaption></figure>
 </section>
 <section id="work"><div class="heading"><h2>Research and software</h2><button aria-label="Expand all research projects">Expand all</button></div>
 {% for item in bio.research %}
