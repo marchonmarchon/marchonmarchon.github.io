@@ -137,21 +137,45 @@ function build(id){
   track(sample(480,t=>[330+260*sin(.725*cos(T*t)),47+260*cos(.725*cos(T*t))]));break;
  }
  case 'the-weavers':{
-  title='Warp and weft';duration=7;
-  for(let j=0;j<19;j++){
-   const y=56+j*16;
-   line(sample(440,t=>[58+t*544,y+4*cos(34*PI*t+j*PI)]),.85,2);
+  title='An imagined family tree flickers across a 1950s television, then loses the signal';duration=10;
+  // Cabinet, rabbit ears and a convex picture tube.
+  const tube=(w,h)=>sample(240,t=>{
+   const shape=x=>Math.sign(x)*Math.abs(x)**.47;
+   return [282+w*shape(cos(T*t)),218+h*shape(sin(T*t))];
+  });
+  const cabinet=(x,y,w,h,r)=>[...Array(4)].flatMap((_,j)=>sample(14,t=>{
+   const angle=(j+t)*PI/2;
+   return [x+(j===0||j===3?w-r:r)+r*cos(angle),y+(j<2?h-r:r)+r*sin(angle)];
+  }));
+  for(const [x,y] of [[206,11],[422,18]]){
+   line([[315,85],[x,y]],.92,2.7,pale);circle(x,y,4,1,pale);
   }
-  for(let j=0;j<=34;j++){
-   const x=58+j*16;
-   const thread=sample(250,t=>[x+4*cos(18*PI*t+j*PI),56+288*t]);
-   line(thread,.63,1.5,pale);
-   for(let i=0;i<=18;i++)if((i+j)%2===0){
-    const p=[[x+3,48+i*16],[x+4,56+i*16],[x+3,64+i*16]];
-    line(p,1,7,'#101113');line(p,1,2,red);
+  line(sample(60,t=>[315+31*cos(PI*t),86-17*sin(PI*t)]),.9,3);
+  for(const x of [139,519])line([[x-10,351],[x-18,382],[x-8,382],[x+12,351]],.8,3);
+  for(const inset of [0,7]){
+   const edge=cabinet(74+inset,86+inset,512-2*inset,265-2*inset,23-inset);
+   line([...edge,edge[0]],inset?.52:.93,inset?1.5:3.5);
+  }
+  line(tube(184,113),.9,3);line(tube(176,106),.65,1.6,pale);
+  line([[479,94],[479,344]],.7,2);
+  for(const y of [145,219]){
+   line(ring(532,y,28),.85,2.6);line(ring(532,y,21),.65,1.5,pale);
+   for(let j=0;j<11;j++){
+    const a=PI*(.72+.156*j);
+    line([31,34].map(r=>[532+r*cos(a),y+r*sin(a)]),.8,1.6);
    }
   }
-  track(sample(1500,t=>{const k=Math.min(18,Math.floor(t*19)),s=t*19-k;return [58+544*(k%2?1-s:s),56+k*16+4*cos(34*PI*s+k*PI)]}));
+  for(let j=0;j<10;j++)line([[502,267+j*6],[562,267+j*6]],.65,2);
+  for(let j=0;j<37;j++){
+   const y=119+j*5.5,w=169*Math.pow(1-Math.pow(Math.abs(y-218)/101,4),.25);
+   line([[282-w,y],[282+w,y]],.105,1.3,pale);
+  }
+  // Four generations. Alternate the last connections with each tuning pass.
+  for(let level=0;level<3;level++)for(let i=0;i<2**(level+1);i++){
+   const pos=(d,k)=>282+280*((k+.5)/2**d-.5);
+   const a=pos(level,i>>1),b=pos(level+1,i),y=141+50*level;
+   tracks.push(sample(120,t=>[a+(b-a)*Math.max(0,Math.min(1,2*t-.5)),y+50*t]));
+  }
   break;
  }
  case 'puzzled':{
@@ -212,6 +236,41 @@ function paint(view){
   for(let i=from;i<=to;i++)ctx.lineTo(...path[i]);ctx.stroke();
  };
  const dot=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,T);ctx.fill()};
+ if(id==='the-weavers'){
+  const cycle=t*2,phase=cycle%1,alternate=cycle>=1;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const fade=clamp((.97-phase)*9)*clamp(phase*10);
+  const tune=alternate?1-clamp((phase-.88)*9):clamp((phase-.88)*9);
+  for(const [y,a] of [[145,-2.3+1.8*tune],[219,-1.1]])
+   stroke([-15,16].map(r=>[532+r*cos(a),y+r*sin(a)]),0,1,4,'#ffbd9f');
+  ctx.save();
+  ctx.beginPath();ctx.roundRect(107,113,350,210,54);ctx.clip();
+  const snow=1-fade;
+  if(snow>.01){
+   for(let i=0;i<420;i++){
+    const x=282+173*sin(i*78.3+Math.floor(t*90)),y=218+103*sin(i*42.6);
+    ctx.fillStyle='rgba(255,138,110,'+(.33*snow)+')';ctx.fillRect(x,y,4+i%17,1.6);
+   }
+  }
+  ctx.globalAlpha=fade;
+  const node=(x,y,r)=>{
+   dot(x,y,r+2,'#ff7558');dot(x,y,r,'#241718');dot(x,y,r*.55,'#ffe1c6');
+  };
+  const nodes=[[282,141,7]];
+  tracks.forEach((branch,i)=>{
+   const depth=i<2?0:i<6?1:2;
+   if(depth===2&&[alternate?6:8,alternate?11:13].includes(i))return;
+   const progress=clamp((phase-.04-depth*.17-i*.006)*5.9);
+   if(!progress)return;
+   const k=Math.floor(progress*120),[x,y]=branch[k];
+   stroke(branch,0,k,2.7,'#ff654c');
+   if(k===120)nodes.push([x,y,depth===2?4:5.5]);else dot(x,y,3.5,'#fff0db');
+  });
+  for(const n of nodes)node(...n);
+  const scan=113+(cycle*3%1)*210;
+  ctx.fillStyle='rgba(255,153,123,.13)';ctx.fillRect(107,scan,350,8);
+  ctx.restore();return;
+ }
  tracks.forEach((path,i)=>{
   const u=id==='leancap'?Math.min(1,t*1.07):(t+i*.21)%1;
   const k=Math.floor(u*(path.length-1)),[x,y]=path[k];
