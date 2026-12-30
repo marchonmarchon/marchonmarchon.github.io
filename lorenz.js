@@ -32,6 +32,9 @@ function build(id){
  }
  function label(t,x,y){g.fillStyle='#c5b7b2';g.font='18px monospace';g.fillText(t,x,y)}
  switch(id){
+ case 'neutrophils':{
+  title='A neutrophil chasing and engulfing bacteria';duration=7.5;break;
+ }
  case 'leancap':{
   title='Continuation · illustrative fold curve';duration=11;
   grid();label('λ',622,381);label('u',27,29);
@@ -223,6 +226,93 @@ function study(id){
  if(!studies.has(id))studies.set(id,build(id));
  return studies.get(id);
 }
+// A tracking view. The next bacterium swims in as the previous one fades.
+function phagocytosis(c,t){
+ const a=T*t;
+ const ease=(lo,hi,u=t)=>{const q=Math.max(0,Math.min(1,(u-lo)/(hi-lo)));return q*q*(3-2*q)};
+ const mix=(x,y,u)=>x+(y-x)*u;
+ const wrap=ease(.44,.68),seal=ease(.63,.75),relax=ease(.75,.98);
+ const x=228+112*ease(0,.63)-112*ease(.68,1),y=200+31*sin(a*2-.6);
+ const tilt=.24*cos(2*a-.6);
+ function spot(x,y,r,color){
+  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,T);c.fill();
+ }
+ c.save();
+ // Suspended particles flow past in two layers.
+ for(let i=1;i<=78;i++){
+  const px=((i*317.77-740*t*(1+i%2))%740+740)%740-40;
+  spot(px,15+i*97%370+6*sin(a+i),1+i%4*.64,i%2?'#ff927535':'#ff998822');
+ }
+ c.translate(x,y);c.rotate(tilt);
+ c.lineCap='round';c.lineJoin='round';
+ // Undulating membrane, with two extensions wrapping around the rod.
+ const edge=new Path2D();
+ const rim=(u)=>{
+  const r=103+5*sin(5*u+3*a)+3*cos(9*u-4*a)+1.6*sin(14*u+5*a);
+  return [1.13*r*cos(u),r*sin(u)];
+ };
+ for(let i=0;i<=100;i++)edge.lineTo(...rim(PI/3+4*PI*i/300));
+ const tip=mix(109+54*wrap+13*seal,112,relax);
+ const gap=(31+9*sin(PI*wrap))*(1-seal);
+ const middle=mix(104+2*cos(3*a),tip,ease(.695,.75));
+ const shoulder=mix(100+46*wrap,100,relax);
+ edge.bezierCurveTo(shoulder,-74,tip-2,-gap-25,tip,-gap);
+ if(gap>0){
+  edge.bezierCurveTo(tip+2,-gap*.54,middle,-gap*.96,middle,0);
+  edge.bezierCurveTo(middle,gap*.96,tip+2,gap*.54,tip,gap);
+ }
+ edge.bezierCurveTo(tip-2,gap+25,shoulder,74,...rim(PI/3));
+ edge.closePath();
+ const wash=c.createRadialGradient(0,0,8,0,0,142);
+ wash.addColorStop(0,'#341b20');wash.addColorStop(.69,'#552525');wash.addColorStop(1,'#9a392b');
+ c.fillStyle=wash;c.fill(edge);
+ c.strokeStyle='#ff543533';c.lineWidth=12;c.stroke(edge);
+ c.strokeStyle='#ff8266';c.lineWidth=3.4;c.stroke(edge);
+ c.save();c.clip(edge);
+ for(let i=0;i<175;i++){
+  const u=i*2.4+.08*sin(i+a*2),r=109*Math.sqrt(i/175);
+  spot(1.15*r*cos(u)+9*sin(a+i),r*sin(u)+4*cos(i+2*a),1+i%5*.48,i%3?'#ff997c88':'#ffcc9cc4');
+ }
+ // Three connected lobes, displaced slightly as the vesicle moves inward.
+ c.save();c.translate(-17-10*wrap*(1-relax),3*sin(a*3));c.rotate(.16*sin(a*2));
+ const lobes=[[29,-38,-.45],[-33,-6,.5],[15,41,-.85]];
+ c.strokeStyle='#ff6048';c.lineWidth=10;c.beginPath();
+ c.moveTo(28,-37);c.bezierCurveTo(-10,-47,-41,-30,-31,-6);
+ c.bezierCurveTo(-26,36,-7,49,18,41);c.stroke();
+ for(const [lx,ly,angle] of lobes){
+  c.save();c.translate(lx,ly);c.rotate(angle+.14*cos(a*3+ly));
+  c.beginPath();c.ellipse(0,0,24,34,0,0,T);c.fillStyle='#b63332';c.fill();
+  c.lineWidth=3;c.strokeStyle='#ff654d';c.stroke();
+  for(let i=0;i<24;i++)spot(18*sin(i*13)*cos(i*3),26*sin(i*3),1.5+i%3,'#641c285c');
+  c.restore();
+ }
+ c.restore();c.restore();
+ function prey(u){
+  const caught=ease(.715,.95,u),near=ease(.03,.47,u);
+  const bx=139+196*(1-near)+370*ease(0,.27,-u)-82*caught;
+  const by=(1-near)*(56*sin(2*a+1.2)-30*sin(3*a))+(1-caught)*4*sin(6*a);
+  if(bx+x>800||u>=.99)return;
+  c.save();c.translate(bx,by);c.rotate(.58+near*.41+.56*sin(4*a)*(1-near)-caught*.9);
+  c.globalAlpha=1-ease(.87,.99,u);
+  if(u>.69){
+   c.strokeStyle='#ffc5a2';c.lineWidth=2.6*ease(.69,.75,u)+.01;
+   c.beginPath();c.ellipse(0,0,32,24,0,0,T);c.stroke();
+  }
+  const scale=1-.65*ease(.845,.995,u);
+  c.scale(scale,scale);
+  const tail=1-ease(.38,.59,u);
+  if(tail>0){
+   c.lineWidth=2;c.strokeStyle='#ffd2a7';c.beginPath();
+   for(let j=0;j<=35;j++)c.lineTo(-16-j*tail,6*sin(j*.27-12*a)*tail*j/35);
+   c.stroke();
+  }
+  c.lineWidth=21;c.strokeStyle='#ffedc8';c.beginPath();c.moveTo(-11,0);c.lineTo(11,0);c.stroke();
+  c.lineWidth=13;c.strokeStyle='#ff8965';c.stroke();
+  for(let j=-1;j<=1;j++)spot(8*j,2*cos(j*3),2.35,'#74352d');
+  c.restore();
+ }
+ prey(t);prey(t-1);c.restore();
+}
 function paint(view){
  const {canvas,ctx,id}=view;
  if(!canvas.width)return;
@@ -236,6 +326,7 @@ function paint(view){
   for(let i=from;i<=to;i++)ctx.lineTo(...path[i]);ctx.stroke();
  };
  const dot=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,T);ctx.fill()};
+ if(id==='neutrophils'){phagocytosis(ctx,!playing&&clock===view.start?.61:t);return}
  if(id==='the-weavers'){
   const cycle=t*2,phase=cycle%1,alternate=cycle>=1;
   const clamp=x=>Math.max(0,Math.min(1,x));
