@@ -1,0 +1,128 @@
+# Edit this file to update the website. Keep the indentation and use spaces.
+# Descriptions support Markdown. Leave a blank line between paragraphs.
+
+name: March Delfin
+email: mrchdelfin@gmail.com
+intro: I study population dynamics, build proof tools, and make simulation games.
+current: |-
+  Right now I’m using [LeanCAP](#leancap) to revisit tipping points in published models, starting with a model of ocean circulation.
+about: |-
+  I studied ecology, behavior, and evolution at UC San Diego. In the Junger Lab, I worked on how aging affects neutrophils, a type of white blood cell.
+
+  My interest in population models led me to dynamical systems and computer-assisted proofs. I use AI to help write code and develop proofs, and I use Lean to check formal arguments. I’m especially interested in the gap between what a model proves and what we can infer about the world.
+contact: For questions about my research, scripts or games, email me at
+
+# Copy a whole entry to add a project. Give it a unique id.
+research:
+
+  - id: leancap
+    title: LeanCAP
+    summary: Checking numerical results in Lean
+    category: Software
+    description: |-
+      When a solution curve turns back on itself, a small change in a parameter can change how many solutions exist. LeanCAP takes an approximate location for that turn, called a fold, and tries to prove there’s a fold nearby. Python builds a certificate and Lean checks the proof.
+
+      My first study covers 18 local fold calculations drawn from ten papers. I’m checking each model against its original equations and documenting exactly what each proof establishes.
+    links:
+      - label: Source and documentation ↗
+        url: https://github.com/marchonmarchon/LeanCAP
+
+  - id: stommel-model
+    title: Stommel model
+    summary: Early warnings of a shift in ocean circulation
+    category: Replication
+    description: |-
+      Can a warning signal tell us that a system is approaching a tipping point? I’m reconstructing an experiment in a simplified ocean model to see how much of the signal comes from the way the system is driven.
+
+      I checked the upper fold at a forcing value of about 1.2201153. I’m comparing how noise and the length of the observation window affect the warning a researcher could have seen at the time.
+    links:
+      - label: Original paper ↗
+        url: https://doi.org/10.1038/s43247-025-03165-5
+
+  - id: newhouse-theorem
+    title: Newhouse theorem
+    summary: Formalizing a theorem about infinitely many attracting cycles
+    category: Formal proof
+    description: |-
+      Different starting points can lead to different long-term cycles. A theorem of Stephen Newhouse describes settings where maps with infinitely many attracting cycles are dense in an open set of maps.
+
+      I’ve formalized the classical finite-regularity result in Lean. One part of the project is making the definitions precise enough for a reader to compare the formal statement with the original theorem.
+    links:
+      - label: Formalization and manuscript ↗
+        url: https://github.com/marchonmarchon/newhouse-sinks-lean
+
+  - id: ricker-model
+    title: Ricker model
+    summary: Coexisting attractors in a population model
+    category: Open problem
+    description: |-
+      Can a single choice of parameters support infinitely many attracting cycles in a Ricker population model? The Newhouse theorem leaves this question open for the particular family I’m studying. I’m working on whether the required tangencies occur as one parameter varies. The proof is incomplete.
+    links:
+      - label: Early proof development ↗
+        url: https://github.com/marchonmarchon/ricker-gts-lean
+
+  - id: judicial-language
+    title: Judicial language
+    summary: How trial court opinions read on appeal
+    category: Research
+    description: |-
+      I’m pairing district court opinions with the appellate decisions that followed them. Before testing whether features of the writing are associated with reversal, I need to establish which decisions address the same legal question. My exploratory sample contains 85 case families.
+
+  - id: lemmalab
+    title: LemmaLab
+    summary: Finding repeated steps in Lean proofs
+    category: Prototype
+    description: |-
+      When the same short argument appears in several places, would it be useful as a named lemma? LemmaLab looks for a small set of recurring patterns, suggests lemmas and tries to prove them. I’m interested in whether those suggestions actually shorten other people’s proofs.
+
+  - id: bell-correlations
+    title: Bell correlations
+    summary: Sharp bounds on the number of measurement settings
+    category: Formal proof
+    description: |-
+      Jaiden Li and I worked on a Lean proof that a bound on the number of measurement settings in a Bell experiment is sharp. The construction gives quantum correlations whose nonlocality disappears if any one of the relevant settings is removed.
+    links:
+      - label: Our proof ↗
+        url: https://github.com/marchonmarchon/quantum-bell-sharpness
+      - label: Independent solution ↗
+        url: https://github.com/lefttosolve2/open-math-agents/pull/371160
+
+creative:
+
+  - id: pileup
+    title: PileUp
+    summary: A murder mystery on a university campus
+    category: Game
+    description: |-
+      In PileUp, the same students who wander around campus, make friends and keep secrets also investigate a murder and vote at trial. What each student knows depends on where they were and who they spoke to.
+
+      I’m working on the moment when a witness tells the truth and still leads everyone to the wrong conclusion.
+
+  - id: still-in-the-timing
+    title: Still in the Timing
+    summary: Six very short plays for three actors
+    category: Playwriting
+    description: |-
+      How short can a short play get? In this parody of David Ives’s *All in the Timing*, three actors race through six plays. The first one opens with two people at a table, a bell and a conversation that needs a second try almost as soon as it starts.
+
+      The six pieces riff on *Sure Thing*, *Words, Words, Words*, *The Universal Language*, *Philip Glass Buys a Loaf of Bread*, *The Philadelphia* and *Variations on the Death of Trotsky*.
+
+  - id: the-weavers
+    title: The Weavers
+    summary: A stage play by March Delfin
+    category: Playwriting
+    description: |-
+      For questions about the script or a reading of *The Weavers*, [email me about the play](mailto:EMAIL_ADDRESS?subject=The%20Weavers).
+
+  - id: puzzled
+    title: A Little Bit Puzzled
+    summary: Character voices for animated math lessons
+    category: Voice acting
+    description: |-
+      I voiced characters in an animated math video for *A Little Bit Puzzled*. The video placed 11th out of 187 entries.
+
+  - id: diary
+    title: From the Diary of R. L. Poop
+    summary: Fiction for a school literary magazine
+    category: Short story
+    description: My short story *From the Diary of R. L. Poop* appeared in my school’s literary magazine.
