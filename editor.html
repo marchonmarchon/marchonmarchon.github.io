@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Portfolio editor · March Delfin</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="editor.css">
+<script defer src="editor.js"></script>
+</head>
+<body>
+<div id="tools">
+ <div class="bar">
+  <a href="./" class="back">← Site</a><strong>Portfolio editor</strong>
+  <button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button>
+  <button id="preview" disabled>Preview</button>
+  <button class="primary" id="save" disabled>Save &amp; publish</button>
+ </div>
+ <div class="bar sub"><span role="status" id="status">Opening portfolio…</span><a id="commit" target="_blank" rel="noopener" hidden>View commit ↗</a>
+ <button id="export" disabled>Download draft</button><button id="reset" disabled>Discard</button></div>
+</div>
+<div id="page"></div>
+<dialog id="panel" aria-labelledby="heading">
+ <form id="form">
+ <div class="row"><h2 id="heading">Edit</h2><button type="button" id="cancel">Cancel</button></div>
+ <div id="fields"></div>
+ <div class="row actions"><button id="delete" type="button">Remove project</button><button class="primary">Apply to preview</button></div>
+ </form>
+</dialog>
+<dialog id="publish" aria-labelledby="pubtitle">
+ <h2 id="pubtitle">Publish to GitHub</h2>
+ <p>Save these changes to the public site on <b>marchonmarchon.github.io</b>. GitHub will rebuild the site after the commit.</p>
+ <ul id="changes"></ul>
+ <label>Commit message<input id="message" maxlength="120" value="Update portfolio content"></label>
+ <label>Fine-grained GitHub token<input id="key" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="github_pat_…"></label>
+ <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token on GitHub ↗</a> Select only <b>marchonmarchon.github.io</b> and give <b>Contents</b> read and write access. Choose a short expiration.</p>
+ <p>The editor sends the token only to GitHub and clears it after use. I’ll check for newer changes before saving.</p>
+ <p role="alert" id="error"></p>
+ <div class="row"><button id="dismiss">Cancel</button><button class="primary" id="confirm">Commit &amp; publish</button></div>
+</dialog>
+<template id="art"><figure><canvas role="img" aria-label="Lorenz attractor"></canvas><figcaption><span>Lorenz attractor</span><button type="button" aria-label="Pause trajectory"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3V13M11 3V13"/></svg></button></figcaption></figure></template>
+</body></html>

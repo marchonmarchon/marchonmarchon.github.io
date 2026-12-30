@@ -9,7 +9,7 @@ layout: null
 <meta name="description" content="{{ bio.name | escape }}’s work on dynamical systems, computer-assisted proofs, simulation games, playwriting, voice acting, and fiction.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101113'/%3E%3Cpath stroke='%23ef4840' stroke-width='5' d='M9 5v22M22 5v22'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"><script defer src="trace.js"></script>
-</head><body>
+<script defer src="lorenz.js"></script></head><body>
 <header id="top"><h1>{{ bio.name | escape }}</h1><nav><a href="#work">Research</a><a href="#creative">Creative</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/marchonmarchon">GitHub <span aria-hidden="true">↗</span></a></nav></header>
 <main>
 <section class="intro" aria-label="Introduction">
@@ -54,5 +54,5 @@ layout: null
 </section>
 <section id="about"><h2>About</h2><div>{{ bio.about | markdownify }}</div></section>
 <section id="contact"><h2>Contact</h2><div><p>{{ bio.contact | escape }}</p><a href="mailto:{{ bio.email | escape }}">{{ bio.email | escape }}</a></div></section>
-</main><footer><a href="https://github.com/marchonmarchon">{{ bio.name | escape }} on GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+</main><footer><a href="https://github.com/marchonmarchon">{{ bio.name | escape }} on GitHub ↗</a><a href="editor.html">Edit site</a><a href="#top">Back to top ↑</a></footer>
 </body></html>

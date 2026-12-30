@@ -1,17 +1,19 @@
 # March Delfin
 
-[Visit the portfolio](https://marchonmarchon.github.io/) · [Edit the content](https://github.com/marchonmarchon/marchonmarchon.github.io/edit/main/_data/portfolio.yml) · [Deployment history](https://github.com/marchonmarchon/marchonmarchon.github.io/actions)
+[Public site](https://marchonmarchon.github.io/) · [Visual editor](https://marchonmarchon.github.io/editor.html) · [Deployments](https://github.com/marchonmarchon/marchonmarchon.github.io/actions)
 
-## Update the site
+## Edit without code
 
-1. Open **Edit the content** above while signed in to GitHub.
-2. Change the text in `_data/portfolio.yml`. Keep the spaces at the start of each line. For a new entry, copy a project from its `- id:` line through the end of its description and optional links. Give it a unique lowercase ID without spaces. Move whole entries to reorder them.
-3. Choose **Commit changes** and commit to **main**. GitHub Pages builds the public site. Check Actions if an edit does not appear.
+1. Open **Edit site** in the footer. Edit the introduction, About or Contact, or open a project to change its text, links and order. Add entries below each list.
+2. Choose **Apply to preview**. Undo, redo and preview before publishing. Drafts live only in this tab. Download a copy before leaving if you need to keep it.
+3. Choose **Save & publish** and review the changes. Enter a fine-grained token and select **Commit & publish**. GitHub Pages rebuilds from main and may take a few minutes. Use the commit link to confirm the save.
 
-For paragraphs, keep the indentation below the description and leave a blank line between paragraphs. Use Markdown for *italics* and links. The EMAIL_ADDRESS placeholder in a mail link uses the email near the top of the file. Only commit material intended for public viewing.
+## GitHub authorization
 
-## Site files
+As the repository owner, create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for **only marchonmarchon.github.io** with **Contents → Read and write**. Keep the expiration short. Store it privately in a password manager. This grants write access across that repository. Never send it to a chat, store it in a draft, or commit it. Only enter it on the trusted HTTPS editor URL above. The editor keeps no token in site storage. Public visitors can edit a temporary preview but publishing requires GitHub write permission.
 
-The Jekyll template is in `index.html`, the layout in `style.css`, and the project controls and Lorenz trajectory in `trace.js`. IBM Plex is bundled under the SIL Open Font License in `font-license.txt`. GitHub Pages builds from the root of main. Opening the template as a local file will show unprocessed tags.
+A save compares the content with the latest version and submits the file SHA to GitHub. If another editor changed it, download your draft, reload, and reapply the affected text. The download is a backup for reference. There is no automatic merge.
 
-To request a change in ChatGPT, name the repository **marchonmarchon/marchonmarchon.github.io** and describe the edit. Use the GitHub copy as the source of truth.
+## Maintenance
+
+GitHub Pages uses Jekyll in the root of main. Both editors and collaborators should use this repository as the source of truth. Content is in `_data/portfolio.json`. Keep existing project IDs stable. The public template is `index.html`; the public styles, project toggles and plot are in `style.css`, `trace.js` and `lorenz.js`. The editor uses a simplified Markdown preview for paragraphs, italics and links. `portfolio-data.json` supplies a read-only fallback snapshot when GitHub's API is unavailable. IBM Plex is bundled under the SIL Open Font License in `font-license.txt`.

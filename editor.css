@@ -1,0 +1,28 @@
+body{width:auto;max-width:none;padding-bottom:60px}
+#page,.bar{width:88%;max-width:1260px;margin:auto}
+#tools{position:sticky;top:0;background:#191b1efc;border-bottom:1px solid #494a4d;z-index:3;padding:14px 0 10px}
+.bar,.row,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar strong,#status{margin-right:auto}
+.bar button,dialog button,.controls button,.add,.edit{font-size:14px;padding:6px 12px;border:1px solid #55575b;border-radius:5px;line-height:1.5}
+button:disabled{opacity:.38;cursor:default;text-decoration:none}
+.primary,button.primary:hover{background:#f7776b;color:#170d0a;border-color:transparent;font-weight:700}
+.sub,.back,#publish p{font-size:14px;color:#c6c7c9}
+.sub{padding-top:8px}
+.sub button{border:none;padding:0;font-size:13px}
+#commit,#publish a,.edit,.add{color:#ff9086}
+.actions,.row{justify-content:space-between}
+dialog{background:#191b1e;border:1px solid #56585b;border-radius:10px;width:min(620px,95vw);padding:24px;max-height:90dvh;color:inherit}
+dialog::backdrop{background:#000a}
+label{display:block;font-size:15px;margin:14px 0;color:#e5e5e4}
+input,textarea{display:block;width:100%;margin-top:5px;background:#0f1012;color:#f7f7f6;border:1px solid #515457;padding:10px;font:16px/1.45 Plex,sans-serif;border-radius:4px}
+textarea{resize:vertical}
+.actions{padding-top:14px;margin-top:16px;border-top:1px solid #45464a;justify-content:flex-end}
+#delete,#error{color:#ff9189;margin-right:auto}
+#changes{font-size:15px;max-height:150px;overflow:auto}
+#fields small{display:block}.linkrow{border-top:1px solid #444;padding-bottom:16px}
+.edit,.add,.controls{margin-top:16px}.controls{margin:18px 0 0}
+#page a:not([href]){text-decoration:underline;text-underline-offset:4px}
+#page header a{cursor:pointer}
+#page .body p{white-space:pre-line}
+html{scroll-padding-top:130px}
+@media(max-width:740px){#page,.bar{width:91%}.bar strong{display:none}.bar{gap:6px}.back{margin-right:auto}.bar button{font-size:12px;padding:5px 7px}.sub button{padding:0 4px}#status{width:100%;font-size:13px}dialog{padding:16px}#tools{padding:10px 0}.controls button{padding:5px 8px}html{scroll-padding-top:155px}}

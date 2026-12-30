@@ -27,3 +27,4 @@ summary b{padding-right:14px}
 @media(max-width:740px){#contact{display:block;padding:34px 0 44px}#contact p{margin-top:12px}}
 @media(max-width:390px){nav{font-size:13px;gap:5px}summary b{font-size:18px;padding-right:4px}}
 .body p a{margin:0;display:inline}
+footer{flex-wrap:wrap;gap:14px}summary span,summary b,.body,.intro > div,#about div{overflow-wrap:anywhere}
