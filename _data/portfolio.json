@@ -2,8 +2,8 @@
   "name": "March Delfin",
   "email": "mrchdelfin@gmail.com",
   "intro": "I love words, logic, and building stuff to help researchers.",
-  "current": "Right now, I’m using my software [LeanCAP](#leancap) to review published papers, starting with a model of ocean circulation.",
-  "about": "I studied ecology, behavior, and evolution at UC San Diego. I also spent two years in the Junger Lab, where I coauthored [a paper on what happens to neutrophils as we age](#neutrophils).\n\nI got into dynamical systems because I was interested in population models. Somewhere along the way, I ended up building [LeanCAP](#leancap). I’m using it to certify research papers.\n\nI use AI to help me write code and work through proofs. I write my own plays and fiction, so I take full responsibility for *From the Diary of R. L. Poop*.",
+  "current": "Right now, I’m using my software [LeanCAP](#leancap) to review published papers, starting with a model of ocean circulation. I'm looking for external review and people to test it!",
+  "about": "I studied ecology, behavior, and evolution at UC San Diego. I also spent two years in the Junger Lab, where I coauthored [a paper on what happens to neutrophils as we age](#neutrophils).\n\nI got into dynamical systems because I was interested in population models. While I did that, I built [LeanCAP](#leancap). I’m using it to certify research papers.\n\nI use AI to help me write code and work through proofs. I write my own plays and fiction, so I take full responsibility for *From the Diary of R. L. Poop*.",
   "contact": "For any questions or conversations about my research, scripts, games, or anything at all, email me at",
   "research": [
     {
@@ -11,7 +11,7 @@
       "title": "LeanCAP",
       "summary": "Checking numerical results in Lean",
       "category": "Software",
-      "description": "When a solution curve turns back on itself, a small change in a parameter can change how many solutions exist. LeanCAP takes an approximate location for that turn, called a fold, and tries to prove there’s a fold nearby. Python builds a certificate and Lean checks the proof.\n\nMy first study covers 18 local fold calculations drawn from ten papers. I’m checking each model against its original equations and documenting exactly what each proof establishes.",
+      "description": "When a solution curve turns back on itself, a small change in a parameter can change how many solutions exist. LeanCAP takes an approximate location for that turn, called a fold, and tries to prove there’s a fold nearby. It then builds a certificate in Python and checks the proof in Lean. I've found that it's quite useful for certifying papers in applied math research, and I'm looking for people to check it out.",
       "links": [
         {
           "label": "Source and documentation ↗",
@@ -24,7 +24,7 @@
       "title": "Stommel model",
       "summary": "Early warnings of a shift in ocean circulation",
       "category": "Replication",
-      "description": "Can a warning signal tell us that a system is approaching a tipping point? I’m reconstructing an experiment in a simplified ocean model to see how much of the signal comes from the way the system is driven.\n\nI checked the upper fold at a forcing value of about 1.2201153. I’m comparing how noise and the length of the observation window affect the warning a researcher could have seen at the time.",
+      "description": "I’m reconstructing an experiment in a simplified ocean model to see how much of the signal comes from the way the system is driven after analyzing the model in LeanCAP.",
       "links": [
         {
           "label": "Original paper ↗",
@@ -37,7 +37,7 @@
       "title": "Neutrophils and aging",
       "summary": "Why a stronger immune response can be less effective",
       "category": "Publication",
-      "description": "If a white blood cell causes more inflammation, does that mean it’s doing a better job of fighting an infection? In older mice, we found that neutrophils produced a stronger inflammatory response but killed fewer bacteria. We also found that the blood plasma of older mice broke down ATP more slowly, which may help explain the difference.\n\nI coauthored this paper in the Junger Lab at UC San Diego.\n\nLedderose et al. (2024). Impaired ATP hydrolysis in blood plasma contributes to age-related neutrophil dysfunction. *Immunity & Ageing*, 21, 45.",
+      "description": "In older mice, we found that neutrophils produced a stronger inflammatory response but killed fewer bacteria. \n\nI coauthored this paper in the Junger Lab at UC San Diego.\n\nLedderose et al. (2024). Impaired ATP hydrolysis in blood plasma contributes to age-related neutrophil dysfunction. *Immunity & Ageing*, 21, 45.",
       "links": [
         {
           "label": "Read the paper ↗",
@@ -50,7 +50,7 @@
       "title": "Newhouse theorem",
       "summary": "Formalizing a theorem about infinitely many attracting cycles",
       "category": "Formal proof",
-      "description": "Different starting points can lead to different long-term cycles. A theorem by Stephen Newhouse describes settings where maps with infinitely many attracting cycles are dense in an open set of maps.\n\nI’ve formalized the classical finite-regularity result in Lean. One part of the project is making the definitions precise enough for a reader to compare the formal statement with the original theorem.",
+      "description": "I’ve formalized Newhouse theory in Lean. This will help future dynamical systems researchers who work in Lean.",
       "links": [
         {
           "label": "Formalization and manuscript ↗",
@@ -63,7 +63,7 @@
       "title": "Ricker model",
       "summary": "Coexisting attractors in a population model",
       "category": "Open problem",
-      "description": "Can a single choice of parameters support infinitely many attracting cycles in a Ricker population model? The Newhouse theorem leaves this question open for the particular family I’m studying. I’m working on whether the required tangencies occur as one parameter varies. The proof is incomplete.",
+      "description": "Can a single choice of parameters support infinitely many attracting cycles in a Ricker population model? I'm working on a solution to this problem and proving it in Lean.",
       "links": [
         {
           "label": "Early proof development ↗",
@@ -76,14 +76,14 @@
       "title": "Judicial language",
       "summary": "How trial court opinions read on appeal",
       "category": "Research",
-      "description": "I’m pairing district court opinions with the appellate decisions that followed them. Before testing whether features of the writing are associated with reversal, I need to establish which decisions address the same legal question. My exploratory sample contains 85 case families."
+      "description": "I’m pairing district court opinions with the appellate decisions that followed them to discover what factors lead to reversals on appeal."
     },
     {
       "id": "lemmalab",
       "title": "LemmaLab",
       "summary": "Finding repeated steps in Lean proofs",
       "category": "Prototype",
-      "description": "When the same short argument appears in several places, would it be useful as a named lemma? LemmaLab looks for a small set of recurring patterns, suggests lemmas and tries to prove them. I’m interested in whether those suggestions actually shorten other people’s proofs."
+      "description": "When the same short argument appears in several places, would it be useful as a named lemma? LemmaLab looks for a small set of recurring patterns, suggests lemmas and tries to prove them in Lean."
     },
     {
       "id": "bell-correlations",
@@ -116,7 +116,7 @@
       "title": "Still in the Timing",
       "summary": "Six very short plays for three actors",
       "category": "Playwriting",
-      "description": "How short can a short play get? In this parody of my favorite playwright David Ives, three actors race through six plays from *All in the Timing*.\n\nThe six short plays riff on *Sure Thing*, *Words, Words, Words*, *The Universal Language*, *Philip Glass Buys a Loaf of Bread*, *The Philadelphia* and *Variations on the Death of Trotsky*.\n\nFor questions about the script or a reading of *Still in the Timing*, [email me about the play](mailto:EMAIL_ADDRESS?subject=Still%20in%20the%20Timing)."
+      "description": "*Still in the Timing *is a parody of one of my favorite plays, *All in the Timing*, by my favorite playwright, David Ives. Designed to be performed in under a minute, I speed up every play in the original collection as much as I could condense it.\n\nThe six short plays riff on *Sure Thing*, *Words, Words, Words*, *The Universal Language*, *Philip Glass Buys a Loaf of Bread*, *The Philadelphia* and *Variations on the Death of Trotsky*.\n\nFor questions about the script or a reading of *Still in the Timing*, [email me about the play](mailto:EMAIL_ADDRESS?subject=Still%20in%20the%20Timing)."
     },
     {
       "id": "the-weavers",
