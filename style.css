@@ -28,3 +28,15 @@ summary b{padding-right:14px}
 @media(max-width:390px){nav{font-size:13px;gap:5px}summary b{font-size:18px;padding-right:4px}}
 .body p a{margin:0;display:inline}
 footer{flex-wrap:wrap;gap:14px}summary span,summary b,.body,.intro > div,#about div{overflow-wrap:anywhere}
+
+/* A second view of the selected trace occupies the project title column. */
+details[open]{position:relative}
+.project-art{position:absolute;left:0;top:76px;width:22%;margin:0}
+.project-art figcaption{font-size:11px;text-align:center;line-height:1.35}
+.project-art button{flex:none}
+@media(min-width:741px){
+ details[open]:has(.project-art){min-height:clamp(230px,calc(12vw + 142px),310px)}
+}
+@media(max-width:740px){
+ .project-art{position:static;width:100%;max-width:420px;margin:0 auto 16px}
+}
