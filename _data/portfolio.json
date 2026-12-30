@@ -3,8 +3,8 @@
   "email": "mrchdelfin@gmail.com",
   "intro": "I love words, logic, and building stuff to help researchers.",
   "current": "Right now, I’m using my software [LeanCAP](#leancap) to review published papers, starting with a model of ocean circulation.",
-  "about": "I studied ecology, behavior, and evolution at UC San Diego. I also spent two years in the Junger Lab, where I coauthored [a paper on what happens to neutrophils as we age](#neutrophils).\n\nI got into dynamical systems because I was interested in population models. Somewhere along the way, I ended up building [LeanCAP](#leancap). I’m using it to check 18 calculations from ten published papers.\n\nI really love law and formal logic. I’m [looking at court opinions](#judicial-language) to see whether the way a judge writes has anything to do with how often their rulings get reversed on appeal.\n\nI use AI to help me write code and work through proofs. I write my own plays and fiction, so I take full responsibility for *From the Diary of R. L. Poop*.",
-  "contact": "For any questions about my research, scripts or games, email me at",
+  "about": "I studied ecology, behavior, and evolution at UC San Diego. I also spent two years in the Junger Lab, where I coauthored [a paper on what happens to neutrophils as we age](#neutrophils).\n\nI got into dynamical systems because I was interested in population models. Somewhere along the way, I ended up building [LeanCAP](#leancap). I’m using it to certify research papers.\n\nI use AI to help me write code and work through proofs. I write my own plays and fiction, so I take full responsibility for *From the Diary of R. L. Poop*.",
+  "contact": "For any questions or conversations about my research, scripts, games, or anything at all, email me at",
   "research": [
     {
       "id": "leancap",
@@ -50,7 +50,7 @@
       "title": "Newhouse theorem",
       "summary": "Formalizing a theorem about infinitely many attracting cycles",
       "category": "Formal proof",
-      "description": "Different starting points can lead to different long-term cycles. A theorem of Stephen Newhouse describes settings where maps with infinitely many attracting cycles are dense in an open set of maps.\n\nI’ve formalized the classical finite-regularity result in Lean. One part of the project is making the definitions precise enough for a reader to compare the formal statement with the original theorem.",
+      "description": "Different starting points can lead to different long-term cycles. A theorem by Stephen Newhouse describes settings where maps with infinitely many attracting cycles are dense in an open set of maps.\n\nI’ve formalized the classical finite-regularity result in Lean. One part of the project is making the definitions precise enough for a reader to compare the formal statement with the original theorem.",
       "links": [
         {
           "label": "Formalization and manuscript ↗",
@@ -109,7 +109,7 @@
       "title": "PileUp",
       "summary": "A murder mystery simulator",
       "category": "Game",
-      "description": "*PileUp* is a murder mystery simulation based on *Danganronpa*. The same students who wander around campus, make friends and keep secrets also investigate a murder and vote at trial. What each student knows depends on where they were and who they spoke to.\n\nI’m working on the moment when a witness tells the truth and still leads everyone to the wrong conclusion.\n\nFor questions about *PileUp* or to try a playtest build, [email me about the game](mailto:EMAIL_ADDRESS?subject=PileUp)."
+      "description": "*PileUp* is a murder mystery simulation based on *Danganronpa *and *Rimworld*. This game was developed with AI, and I am always finding things to patch. I'm also always looking for playtesters and would welcome suggestions - if you're interested, [email me about the game](mailto:EMAIL_ADDRESS?subject=PileUp)."
     },
     {
       "id": "still-in-the-timing",
