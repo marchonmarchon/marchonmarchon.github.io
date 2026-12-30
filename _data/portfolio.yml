@@ -9,7 +9,7 @@ current: |-
 about: |-
   I studied ecology, behavior, and evolution at UC San Diego. In the Junger Lab, I worked on how aging affects neutrophils, a type of white blood cell.
 
-  My interest in population models led me to dynamical systems and computer-assisted proofs. I use AI to help write code and develop proofs, and I use Lean to check formal arguments. I’m especially interested in the gap between what a model proves and what we can infer about the world.
+  My interest in population models led me to dynamical systems and computer-assisted proofs. I use AI to help write code and develop proofs, and I use Lean to check formal arguments. I don't use AI for creative writing, mostly just for math and coding. I’m especially interested in the gap between what a model proves and what we can infer about the world.
 contact: For questions about my research, scripts or games, email me at
 
 # Copy a whole entry to add a project. Give it a unique id.
