@@ -50,7 +50,7 @@
       "title": "Newhouse theorem",
       "summary": "Formalizing a theorem about infinitely many attracting cycles",
       "category": "Formal proof",
-      "description": "I’ve formalized Newhouse theory in Lean. This will help future dynamical systems researchers who work in Lean.",
+      "description": "I’ve formalized Newhouse's theorem on infinitely many sinks in Lean. This will help future dynamical systems researchers who work in Lean.",
       "links": [
         {
           "label": "Formalization and manuscript ↗",
