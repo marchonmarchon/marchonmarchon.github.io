@@ -1,10 +1,10 @@
 {
   "name": "March Delfin",
   "email": "mrchdelfin@gmail.com",
-  "intro": "I study population dynamics, build proof tools, and make simulation games.",
-  "current": "Right now I’m using [LeanCAP](#leancap) to revisit tipping points in published models, starting with a model of ocean circulation.",
-  "about": "I studied ecology, behavior, and evolution at UC San Diego. In the Junger Lab, I worked on how aging affects neutrophils, a type of white blood cell.\n\nMy interest in population models led me to dynamical systems and computer-assisted proofs. I use AI to help write code and develop proofs, and I use Lean to check formal arguments. I don't use AI for creative writing, mostly just for math and coding. I’m especially interested in the gap between what a model proves and what we can infer about the world.",
-  "contact": "For questions about my research, scripts or games, email me at",
+  "intro": "I love words, logic, and building stuff to help researchers.",
+  "current": "Right now, I’m using my software [LeanCAP](#leancap) to review published papers, starting with a model of ocean circulation.",
+  "about": "I studied ecology, behavior, and evolution at UC San Diego. In the Junger Lab, I worked on how aging and zinc affects neutrophils, a type of white blood cell.\n\nMy interest in population models led me to dynamical systems and computer-assisted proofs. I use AI to help write code and develop proofs, and I use Lean to check formal arguments. I don't use AI for creative writing, mostly just for math and coding. I really love law and formal logic!",
+  "contact": "For any questions about my research, scripts or games, email me at",
   "research": [
     {
       "id": "leancap",
@@ -94,7 +94,7 @@
     {
       "id": "pileup",
       "title": "PileUp",
-      "summary": "A murder mystery on a university campus",
+      "summary": "A murder mystery simulator",
       "category": "Game",
       "description": "*PileUp* is a murder mystery simulation based on *Danganronpa*. The same students who wander around campus, make friends and keep secrets also investigate a murder and vote at trial. What each student knows depends on where they were and who they spoke to.\n\nI’m working on the moment when a witness tells the truth and still leads everyone to the wrong conclusion.\n\nFor questions about *PileUp* or to try a playtest build, [email me about the game](mailto:EMAIL_ADDRESS?subject=PileUp)."
     },
@@ -103,12 +103,12 @@
       "title": "Still in the Timing",
       "summary": "Six very short plays for three actors",
       "category": "Playwriting",
-      "description": "How short can a short play get? In this parody of David Ives’s *All in the Timing*, three actors race through six plays. The first one opens with two people at a table, a bell and a conversation that needs a second try almost as soon as it starts.\n\nThe six pieces riff on *Sure Thing*, *Words, Words, Words*, *The Universal Language*, *Philip Glass Buys a Loaf of Bread*, *The Philadelphia* and *Variations on the Death of Trotsky*.\n\nFor questions about the script or a reading of *Still in the Timing*, [email me about the play](mailto:EMAIL_ADDRESS?subject=Still%20in%20the%20Timing)."
+      "description": "How short can a short play get? In this parody of my favorite playwright David Ives, three actors race through six plays from *All in the Timing*.\n\nThe six short plays riff on *Sure Thing*, *Words, Words, Words*, *The Universal Language*, *Philip Glass Buys a Loaf of Bread*, *The Philadelphia* and *Variations on the Death of Trotsky*.\n\nFor questions about the script or a reading of *Still in the Timing*, [email me about the play](mailto:EMAIL_ADDRESS?subject=Still%20in%20the%20Timing)."
     },
     {
       "id": "the-weavers",
       "title": "The Weavers",
-      "summary": "A stage play by March Delfin",
+      "summary": "One long play for many actors",
       "category": "Playwriting",
       "description": "The Weavers is a pending tragicomedy about the Weaver family, whose most famous member, Pat Weaver, ran NBC in the 1950s. It follows each generation of Weavers since their arrival in the United States. However, I have done no research on any member of the Weaver family, so the vast majority of it is just guessing.\n\nFor questions about the script or a reading of *The Weavers*, [email me about the play](mailto:EMAIL_ADDRESS?subject=The%20Weavers)."
     },
@@ -122,9 +122,9 @@
     {
       "id": "diary",
       "title": "From the Diary of R. L. Poop",
-      "summary": "Fiction for a school literary magazine",
+      "summary": "Fiction for a university literary magazine",
       "category": "Short story",
-      "description": "My short story *From the Diary of R. L. Poop* appeared in my school’s literary magazine."
+      "description": "My short story *From the Diary of R. L. Poop* appeared in my university's literary magazine."
     }
   ]
 }
