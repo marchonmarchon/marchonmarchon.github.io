@@ -18,7 +18,25 @@
  fit()
  new ResizeObserver(fit).observe(svg)
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   path.animate([{strokeDashoffset:'1'},{strokeDashoffset:'0'}],{duration:2250,easing:'linear'})
-   face.animate([{opacity:0},{opacity:1}],{delay:2070,duration:300,fill:'backwards'})
+   // Integrate time per unit of arc length. Slow down around each turn.
+   const segments=path.getAttribute('d').split('C')
+   const probe=path.cloneNode(false)
+   const at=n=>{
+     probe.setAttribute('d',segments.slice(0,n+1).join('C'))
+     return probe.getTotalLength()
+   }
+   const length=at(9),bend=at(1),ear1=at(2),ear2=at(5),exit=at(7)
+   const bell=(d,r)=>Math.exp(-((d/r)**2))
+   const frames=[{offset:0,strokeDashoffset:'1'}]
+   let time=0
+   for(let i=1;i<=240;i++){
+     const s=(i-.5)*length/240
+     time+=1+.6*bell(s-bend,100)+.48*bell(s-(ear1+ear2)/2,240)
+       +1.6*bell(s-ear1,48)+1.6*bell(s-ear2,48)+.5*bell(s-exit,72)
+     frames.push({offset:time,strokeDashoffset:String(1-i/240)})
+   }
+   for(const f of frames)f.offset/=time
+   path.animate(frames,{duration:2600,easing:'cubic-bezier(.32,.07,.63,.97)'})
+   face.animate([{opacity:0},{opacity:1}],{delay:2270,duration:420,easing:'ease-in-out',fill:'backwards'})
  }
 })()</script><div class="cover"><h1><span>LeanDog</span></h1><p class="lead"><span>Check numerical results in dynamical systems with Lean 4</span></p><nav><a href="/LeanDog/about/">About</a><a href="/LeanDog/download/">Download</a><a href="/LeanDog/documentation/">Documentation</a><a href="/LeanDog/examples/">Examples</a><a href="/LeanDog/verification/">Verification</a><a href="/LeanDog/publications/">Publications</a><a href="/LeanDog/source/">Source</a></nav></div></main></div></div></body></html>
