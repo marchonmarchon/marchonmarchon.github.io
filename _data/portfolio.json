@@ -2,17 +2,21 @@
   "name": "March Delfin",
   "email": "mrchdelfin@gmail.com",
   "intro": "I love words, logic, and building stuff to help researchers.",
-  "current": "Right now, I’m using my software [LeanCAP](#leancap) to review published papers, starting with a model of ocean circulation. I'm looking for external review and people to test it!",
-  "about": "I studied ecology, behavior, and evolution at UC San Diego. I also spent two years in the Junger Lab, where I coauthored [a paper on what happens to neutrophils as we age](#neutrophils).\n\nI got into dynamical systems because I was interested in population models. While I did that, I built [LeanCAP](#leancap). I’m using it to certify research papers.\n\nI use AI to help me write code and work through proofs. I write my own plays and fiction, so I take full responsibility for *From the Diary of R. L. Poop*.",
+  "current": "Right now, I’m using my software [LeanDog](#leancap) to review published papers, starting with a model of ocean circulation. I'm looking for external review and people to test it!",
+  "about": "I studied ecology, behavior, and evolution at UC San Diego. I also spent two years in the Junger Lab, where I coauthored [a paper on what happens to neutrophils as we age](#neutrophils).\n\nI got into dynamical systems because I was interested in population models. While I did that, I built [LeanDog](#leancap). I’m using it to certify research papers.\n\nI use AI to help me write code and work through proofs. I write my own plays and fiction, so I take full responsibility for *From the Diary of R. L. Poop*.",
   "contact": "For any questions or conversations about my research, scripts, games, or anything at all, email me at",
   "research": [
     {
       "id": "leancap",
-      "title": "LeanCAP",
+      "title": "LeanDog",
       "summary": "Checking numerical results in Lean",
       "category": "Software",
-      "description": "When a solution curve turns back on itself, a small change in a parameter can change how many solutions exist. LeanCAP takes an approximate location for that turn, called a fold, and tries to prove there’s a fold nearby. It then builds a certificate in Python and checks the proof in Lean. I've found that it's quite useful for certifying papers in applied math research, and I'm looking for people to check it out.",
+      "description": "When a solution curve turns back on itself, a small change in a parameter can change how many solutions exist. LeanDog takes an approximate location for that turn, called a fold, and tries to prove there’s a fold nearby. It then builds a certificate in Python and checks the proof in Lean. I've found that it's quite useful for certifying papers in applied math research, and I'm looking for people to check it out.",
       "links": [
+        {
+          "label": "LeanDog website ↗",
+          "url": "https://leandog.lemonyoats9.chatgpt.site/"
+        },
         {
           "label": "Source and documentation ↗",
           "url": "https://github.com/marchonmarchon/LeanCAP"
@@ -24,7 +28,7 @@
       "title": "Stommel model",
       "summary": "Early warnings of a shift in ocean circulation",
       "category": "Replication",
-      "description": "I’m reconstructing an experiment in a simplified ocean model to see how much of the signal comes from the way the system is driven after analyzing the model in LeanCAP.",
+      "description": "I’m reconstructing an experiment in a simplified ocean model to see how much of the signal comes from the way the system is driven after analyzing the model in LeanDog.",
       "links": [
         {
           "label": "Original paper ↗",

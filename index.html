@@ -8,77 +8,14 @@ layout: null
 <title>{{ bio.name | escape }} — Research and creative work</title>
 <meta name="description" content="{{ bio.name | escape }}’s work on dynamical systems, computer-assisted proofs, simulation games, playwriting, voice acting, and fiction.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101113'/%3E%3Cpath stroke='%23ef4840' stroke-width='5' d='M9 5v22M22 5v22'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v={{ site.github.build_revision }}"><script defer src="trace.js"></script>
-<script defer src="lorenz.js?v={{ site.github.build_revision | default: '85883362' }}"></script></head><body data-email="{{ bio.email | escape }}">
-<header id="top"><h1>{{ bio.name | escape }}</h1><nav><a href="#work">Research</a><a href="#creative">Creative</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/marchonmarchon">GitHub <span aria-hidden="true">↗</span></a></nav></header>
-<main>
-<section class="intro" aria-label="Introduction">
-<div><p>{{ bio.intro | escape }}</p>
-<div class="now" data-copy="{{ bio.current | escape }}">{{ bio.current | markdownify }}</div></div>
-<figure><canvas role="img" aria-label="Two intertwined lobes traced by a numerical solution of the Lorenz equations"></canvas>
-<figcaption><span hidden>Lorenz attractor</span><button type="button" aria-label="Pause trajectory" title="Pause trajectory"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3V13M11 3V13"/></svg></button></figcaption></figure>
-</section>
-<section id="work"><div class="heading"><h2>Research and software</h2><button aria-label="Expand all research projects">Expand all</button></div>
-{% for item in bio.research %}
-  <details id="{{ item.id | escape }}">
-    <summary>
-      <b>{{ item.title | escape }}</b>
-      <span>{{ item.summary | escape }}</span>
-      <small>{{ item.category | escape }}</small>
-    </summary>
-    <div class="body">
-      <div data-copy="{{ item.description | escape }}">{{ item.description | replace: "EMAIL_ADDRESS", bio.email | markdownify }}</div>
-      {% for link in item.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}
-    </div>
-  </details>
-{% endfor %}
-</section>
-<section id="creative"><div class="heading"><h2>Creative projects</h2><button aria-label="Expand all creative projects">Expand all</button></div>
-{% for item in bio.creative %}
-  <details id="{{ item.id | escape }}">
-    <summary>
-      <b>{{ item.title | escape }}</b>
-      <span>{{ item.summary | escape }}</span>
-      <small>{{ item.category | escape }}</small>
-    </summary>
-    <div class="body">
-      <div data-copy="{{ item.description | escape }}">{{ item.description | replace: "EMAIL_ADDRESS", bio.email | markdownify }}</div>
-      {% for link in item.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}
-    </div>
-  </details>
-{% endfor %}
-</section>
-<section id="about"><h2>About</h2><div data-copy="{{ bio.about | escape }}">{{ bio.about | markdownify }}</div></section>
-<section id="contact"><h2>Contact</h2><div><p>{{ bio.contact | escape }}</p><a href="mailto:{{ bio.email | escape }}">{{ bio.email | escape }}</a></div></section>
-</main><footer><a href="https://github.com/marchonmarchon">{{ bio.name | escape }} on GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
-<script>
-// Both the site and the studio render the same supported rich text.
-function portfolioProse(parent,text,email){
- const add=(p,tag)=>p.appendChild(document.createElement(tag));
- function write(p,s,allowLinks=true){
-  const pattern=/\[([^\]\n]+)\]\(([^)\n]+)\)|\*([^*\n]+)\*|\n/g;
-  let at=0;
-  for(const m of s.matchAll(pattern)){
-   p.append(s.slice(at,m.index));at=m.index+m[0].length;
-   if(m[0]==='\n'){add(p,'br');continue}
-   if(m[3]){
-    const trimmed=m[3].trim();
-    if(!trimmed){p.append(m[0]);continue}
-    const i=m[3].indexOf(trimmed);
-    p.append(m[3].slice(0,i));
-    write(add(p,'em'),trimmed,allowLinks);
-    p.append(m[3].slice(i+trimmed.length));
-    continue;
-   }
-   const url=m[2].replaceAll('EMAIL_ADDRESS',email);
-   if(!allowLinks||! /^(?:https?:\/\/|mailto:|#)/i.test(url)){p.append(m[0]);continue}
-   const a=add(p,'a');a.href=url;a.dataset.template=m[2];write(a,m[1],false);
-  }
-  p.append(s.slice(at));
- }
- parent.replaceChildren();
- for(const part of text.replace(/\r\n?/g,'\n').trim().split(/\n\s*\n/))write(add(parent,'p'),part.trim());
-}
-for(const block of document.querySelectorAll('[data-copy]'))portfolioProse(block,block.dataset.copy,document.body.dataset.email);
-</script>
+<link rel="stylesheet" href="style.css?v={{ site.github.build_revision }}">
+</head><body class="b">
+<div id="page" data-portfolio="{{ bio | jsonify | escape }}">
+<main><h1>{{ bio.name | escape }}</h1><p>{{ bio.intro | escape }}</p>
+<noscript>{{ bio.about | markdownify }}
+{% assign items = bio.research | concat: bio.creative %}{% for item in items %}<h2>{{ item.title | escape }}</h2>{{ item.description | replace: "EMAIL_ADDRESS", bio.email | markdownify }}{% endfor %}
+<a href="mailto:{{ bio.email | escape }}">{{ bio.email | escape }}</a></noscript>
+</main></div>
+<script src="lorenz.js?v={{ site.github.build_revision }}"></script>
+<script src="trace.js?v={{ site.github.build_revision }}"></script>
 </body></html>
