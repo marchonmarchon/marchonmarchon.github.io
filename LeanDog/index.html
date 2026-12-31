@@ -1,10 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeanDog</title><link rel="icon" href="/LeanDog/favicon.svg"><link rel="stylesheet" href="/LeanDog/site.css"><script defer src="/LeanDog/site.js"></script></head><body data-page="home"><div id="root"><div class="site"><main class="landing"><style>
- .curve.dog{left:50%;width:50%;height:76%;top:10%;overflow:visible}
- .dog .outline{animation:drawDog 2.7s linear both;stroke-dasharray:1}
- .dog .expression{animation:showDog .32s 2.75s both}
- .dog .expression path{animation:none;stroke-width:3}
- @keyframes drawDog{from{stroke-dashoffset:1}24%{stroke-dashoffset:.40}92%{stroke-dashoffset:.12}to{stroke-dashoffset:0}}
- @keyframes showDog{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
- @media(max-width:760px){.curve.dog{left:0;width:100%;top:51%;height:31%}}
- @media(prefers-reduced-motion:reduce){.dog .outline,.dog .expression{animation:none}}
- </style><svg class="curve dog" viewBox="0 0 600 480" role="img" aria-label="A cubic spline tracing two pointed dog ears, followed by a sleepy dog face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="outline" pathLength="1" vector-effect="non-scaling-stroke" d="M-1650 403 C-950 403 -270 450 45 450 C163 450 139 302 166 177 C185 188 212 219 226 230 C240 241 305 238 326 222 C347 206 365 181 380 168 C396 180 408 217 422 222 C436 227 458 226 478 210 C529 169 492 55 590 17 C688 -21 770 -27 940 -46"></path><g class="expression"><path d="M216 295l16 -12 M319 283l16 12" style="stroke-width:5"></path><path fill="currentColor" stroke="none" d="M263 306C263 299 288 299 288 306Q287 313 275.5 319Q264 313 263 306"></path><path d="M275.5 316v5 C275.5 340 249 340 248 324 M275.5 321C275.5 340 302 340 303 324" style="stroke-width:4"></path></g></svg><div class="cover"><h1><span>LeanDog</span></h1><p class="lead"><span>Check numerical results in dynamical systems with Lean 4</span></p><nav><a href="/LeanDog/about/">About</a><a href="/LeanDog/download/">Download</a><a href="/LeanDog/documentation/">Documentation</a><a href="/LeanDog/examples/">Examples</a><a href="/LeanDog/verification/">Verification</a><a href="/LeanDog/publications/">Publications</a><a href="/LeanDog/source/">Source</a></nav></div></main></div></div></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeanDog</title><link rel="icon" href="/LeanDog/favicon.svg"><link rel="stylesheet" href="/LeanDog/site.css"></head><body data-page="home"><div id="root"><div class="site"><main class="landing"><style>.landing .curve.dog{inset:0;width:100%;height:100%;pointer-events:none}.curve.dog path{animation:none}.dog .outline{stroke-dasharray:1 1}.dog .expression path{stroke-width:3}</style><svg class="curve dog" viewBox="0 0 600 480" role="img" aria-label="A cubic spline tracing two pointed dog ears, followed by a sleepy dog face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="outline" pathLength="1" d="M-1650 403 C-950 403 -270 450 45 450 C163 450 139 302 166 177 C185 188 212 219 226 230 C240 241 305 238 326 222 C347 206 365 181 380 168 C396 180 408 217 422 222 C436 227 458 226 478 210 C529 169 492 55 590 17 C688 -21 770 -27 940 -46"></path><g class="expression"><path d="M216 295l16 -12 M319 283l16 12" style="stroke-width:5"></path><path fill="currentColor" stroke="none" d="M263 306C263 299 288 299 288 306Q287 313 275.5 319Q264 313 263 306"></path><path d="M275.5 316v5 C275.5 340 249 340 248 324 M275.5 321C275.5 340 302 340 303 324" style="stroke-width:4"></path></g></svg><script>(function drawLanding(){
+ const svg=document.querySelector('.curve.dog'),path=svg.querySelector('.outline'),face=svg.querySelector('.expression')
+ function fit(){
+  const {width:w,height:h}=svg.getBoundingClientRect()
+  if(!w||!h)return
+  const phone=w<=760
+  const scale=Math.min(w*(phone?1:.5)/600,h*(phone?.31:.76)/480)
+  const x=w*(phone?.5:.75)-300*scale,y=h*(phone?.665:.48)-240*scale
+  const start=-x/scale-6,end=(w-x)/scale+6
+  const tail=end-590
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  const transform='translate('+x+' '+y+') scale('+scale+')'
+  face.setAttribute('transform',transform)
+  path.setAttribute('transform',transform)
+  path.style.strokeWidth=(phone?2:Math.max(2.5,Math.min(4,w*.0023)))/scale
+  path.setAttribute('d','M'+start+' 420 C'+(start*.65)+' 420 '+(start*.24)+' 450 45 450 C163 450 139 302 166 177 C185 188 212 219 226 230 C240 241 305 238 326 222 C347 206 365 181 380 168 C396 180 408 217 422 222 C436 227 458 226 478 210 C529 169 492 55 590 17 C'+(590+tail*.32)+' '+(17-Math.min(38,tail*.32*38/98))+' '+(590+tail*.67)+' '+(17-Math.min(46,tail*.18))+' '+end+' '+(17-Math.min(46,tail*.18)))
+ }
+ fit()
+ new ResizeObserver(fit).observe(svg)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   path.animate([{strokeDashoffset:'1'},{strokeDashoffset:'0'}],{duration:2250,easing:'linear'})
+   face.animate([{opacity:0},{opacity:1}],{delay:2070,duration:300,fill:'backwards'})
+ }
+})()</script><div class="cover"><h1><span>LeanDog</span></h1><p class="lead"><span>Check numerical results in dynamical systems with Lean 4</span></p><nav><a href="/LeanDog/about/">About</a><a href="/LeanDog/download/">Download</a><a href="/LeanDog/documentation/">Documentation</a><a href="/LeanDog/examples/">Examples</a><a href="/LeanDog/verification/">Verification</a><a href="/LeanDog/publications/">Publications</a><a href="/LeanDog/source/">Source</a></nav></div></main></div></div></body></html>
